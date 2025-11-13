@@ -2,7 +2,7 @@
 
 import type React from "react"
 
-import { useState } from "react"
+import { useState, use } from "react"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { Button } from "@/components/ui/button"
@@ -16,8 +16,9 @@ import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { notFound } from "next/navigation"
 
-export default function CheckoutPage({ params }: { params: { id: string } }) {
-  const event = events.find((e) => e.id === params.id)
+export default function CheckoutPage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = use(params)
+  const event = events.find((e) => e.id === id)
   const router = useRouter()
 
   const [insuranceEnabled, setInsuranceEnabled] = useState(false)
