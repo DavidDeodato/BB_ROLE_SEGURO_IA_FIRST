@@ -1,7 +1,6 @@
 "use client"
 
 import type React from "react"
-
 import { useState, useRef, useEffect } from "react"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
@@ -11,46 +10,24 @@ import { Input } from "@/components/ui/input"
 import { Badge } from "@/components/ui/badge"
 import { Bot, Send, Sparkles, Shield } from "lucide-react"
 
-interface Message {
+type Message = {
+  id: string
   role: "user" | "assistant"
   content: string
 }
 
-const initialMessages: Message[] = [
-  {
-    role: "assistant",
-    content:
-      "Oi! Eu sou o Assistente Rolê Seguro. Posso te ajudar a entender como usar o seguro, como juntar provas, como abrir sinistro e se sua situação está coberta. O que rolou?",
-  },
-]
-
-const mockResponses: Record<string, string> = {
-  default:
-    "Entendi sua situação. Vou te ajudar! Para ter certeza de que estou dando a melhor orientação, você pode me contar mais detalhes sobre o que aconteceu?",
-  roubo:
-    "Sinto muito pelo que aconteceu. Vamos resolver isso juntos. Primeiro, me confirma: você estava dentro do evento quando o celular foi roubado? E você fez check-in no início do evento?",
-  coberto:
-    "Para avaliar se sua situação está coberta, preciso saber: 1) O incidente aconteceu durante o horário do evento + 60 min? 2) Você estava dentro do perímetro do evento? 3) Foi roubo ou furto (não perda acidental)? Me conta como foi!",
-  sinistro:
-    "Para abrir um sinistro, você vai precisar reunir algumas evidências: print do bloqueio do aparelho, protocolo da operadora, BO digital, e um relato detalhado. Você já tem alguma dessas coisas?",
-  bloqueio:
-    'Ótimo! Vamos bloquear tudo agora mesmo. Passo 1: Entre no "Buscar Meu Dispositivo" (Android) ou "Buscar" (iOS) de outro celular ou computador. Já conseguiu acessar?',
-  provas:
-    "As evidências obrigatórias são: 1) Print do bloqueio do aparelho, 2) Protocolo do Celular Seguro da operadora, 3) Boletim de Ocorrência, 4) Relato detalhado. Quanto mais completo, melhor! Você já tem alguma dessas?",
-  bo: "O Boletim de Ocorrência pode ser feito online pela Delegacia Eletrônica do seu estado. É super rápido! Você vai precisar informar: local, horário, como aconteceu, e modelo do celular. Quer que eu te passe o link da Delegacia Eletrônica?",
-  "quanto tempo":
-    "O prazo para análise é de até 48 horas úteis após você enviar TODA a documentação completa. Se faltar algum documento, a gente entra em contato pedindo. Por isso é importante enviar tudo de uma vez!",
-  valor:
-    "O valor da indenização depende do modelo do celular e da avaliação. A cobertura é de até R$ 5.000 para o aparelho e até R$ 3.000 para transações sob coação. A análise considera valor de mercado e depreciação.",
-  negado:
-    "Se o sinistro for negado, você recebe uma explicação detalhada do motivo. Principais causas de negação: falta de evidências, incidente fora do período/local de cobertura, ou inconsistências no relato. Você pode contestar apresentando mais provas.",
-}
-
 export default function AssistentePage() {
-  const [messages, setMessages] = useState<Message[]>(initialMessages)
-  const [input, setInput] = useState("")
-  const [isTyping, setIsTyping] = useState(false)
   const messagesEndRef = useRef<HTMLDivElement>(null)
+  const [messages, setMessages] = useState<Message[]>([
+    {
+      id: "welcome",
+      role: "assistant",
+      content:
+        "Oi! 👋 Eu sou o Assistente Rolê Seguro. Posso te ajudar a entender como usar o seguro, como juntar provas, como abrir sinistro e se sua situação está coberta. O que rolou?",
+    },
+  ])
+  const [input, setInput] = useState("")
+  const [isLoading, setIsLoading] = useState(false)
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" })
@@ -60,64 +37,81 @@ export default function AssistentePage() {
     scrollToBottom()
   }, [messages])
 
-  const getResponse = (userInput: string): string => {
-    const lowerInput = userInput.toLowerCase()
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault()
+    if (!input.trim() || isLoading) return
 
-    if (lowerInput.includes("roub") || lowerInput.includes("roub")) {
-      return mockResponses["roubo"]
-    }
-    if (lowerInput.includes("coberto") || lowerInput.includes("cobre")) {
-      return mockResponses["coberto"]
-    }
-    if (lowerInput.includes("sinistro") || lowerInput.includes("abrir")) {
-      return mockResponses["sinistro"]
-    }
-    if (lowerInput.includes("bloque") || lowerInput.includes("como bloque")) {
-      return mockResponses["bloqueio"]
-    }
-    if (lowerInput.includes("prova") || lowerInput.includes("evidencia") || lowerInput.includes("documento")) {
-      return mockResponses["provas"]
-    }
-    if (lowerInput.includes("bo") || lowerInput.includes("boletim") || lowerInput.includes("ocorrencia")) {
-      return mockResponses["bo"]
-    }
-    if (lowerInput.includes("quanto tempo") || lowerInput.includes("prazo") || lowerInput.includes("demora")) {
-      return mockResponses["quanto tempo"]
-    }
-    if (lowerInput.includes("valor") || lowerInput.includes("quanto") || lowerInput.includes("indeniza")) {
-      return mockResponses["valor"]
-    }
-    if (lowerInput.includes("negado") || lowerInput.includes("recusado") || lowerInput.includes("negou")) {
-      return mockResponses["negado"]
+    const userMessage: Message = {
+      id: Date.now().toString(),
+      role: "user",
+      content: input.trim(),
     }
 
-    return mockResponses["default"]
-  }
-
-  const handleSend = () => {
-    if (!input.trim()) return
-
-    const userMessage: Message = { role: "user", content: input }
     setMessages((prev) => [...prev, userMessage])
     setInput("")
-    setIsTyping(true)
+    setIsLoading(true)
 
-    setTimeout(
-      () => {
-        const response = getResponse(input)
-        const assistantMessage: Message = { role: "assistant", content: response }
-        setMessages((prev) => [...prev, assistantMessage])
-        setIsTyping(false)
-      },
-      1000 + Math.random() * 1000,
-    )
+    try {
+      const response = await fetch("/api/chat", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          messages: [...messages, userMessage].map((m) => ({
+            role: m.role,
+            content: m.content,
+          })),
+        }),
+      })
+
+      if (!response.ok) throw new Error("Failed to get response")
+
+      const reader = response.body?.getReader()
+      const decoder = new TextDecoder()
+
+      if (!reader) throw new Error("No reader available")
+
+      const assistantMessage: Message = {
+        id: (Date.now() + 1).toString(),
+        role: "assistant",
+        content: "",
+      }
+
+      setMessages((prev) => [...prev, assistantMessage])
+
+      while (true) {
+        const { done, value } = await reader.read()
+        if (done) break
+
+        const chunk = decoder.decode(value, { stream: true })
+        assistantMessage.content += chunk
+        setMessages((prev) => [...prev.slice(0, -1), { ...assistantMessage }])
+      }
+    } catch (error) {
+      console.error("Error:", error)
+      setMessages((prev) => [
+        ...prev,
+        {
+          id: (Date.now() + 1).toString(),
+          role: "assistant",
+          content: "Desculpa, deu um erro aqui. Tenta de novo?",
+        },
+      ])
+    } finally {
+      setIsLoading(false)
+    }
   }
 
-  const handleKeyPress = (e: React.KeyboardEvent) => {
-    if (e.key === "Enter" && !e.shiftKey) {
-      e.preventDefault()
-      handleSend()
-    }
+  const sendQuickQuestion = (question: string) => {
+    setInput(question)
+    setTimeout(() => {
+      const form = document.querySelector("form")
+      if (form) {
+        const submitEvent = new Event("submit", { bubbles: true, cancelable: true })
+        form.dispatchEvent(submitEvent)
+      }
+    }, 100)
   }
 
   const quickQuestions = [
@@ -128,7 +122,7 @@ export default function AssistentePage() {
   ]
 
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-screen flex flex-col bg-background">
       <Header />
       <main className="flex-1 bg-muted/30">
         <section className="bg-gradient-to-br from-primary/10 to-accent/10 py-12 border-b">
@@ -150,9 +144,9 @@ export default function AssistentePage() {
           <div className="max-w-4xl mx-auto">
             <Card className="flex flex-col h-[600px]">
               <CardContent className="flex-1 p-6 overflow-y-auto space-y-4">
-                {messages.map((message, index) => (
+                {messages.map((message) => (
                   <div
-                    key={index}
+                    key={message.id}
                     className={`flex gap-3 ${message.role === "user" ? "justify-end" : "justify-start"}`}
                   >
                     {message.role === "assistant" && (
@@ -174,7 +168,7 @@ export default function AssistentePage() {
                     )}
                   </div>
                 ))}
-                {isTyping && (
+                {isLoading && (
                   <div className="flex gap-3 justify-start">
                     <div className="h-8 w-8 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
                       <Bot className="h-5 w-5 text-primary" />
@@ -210,10 +204,7 @@ export default function AssistentePage() {
                         variant="outline"
                         size="sm"
                         className="justify-start text-left h-auto py-2 px-3 whitespace-normal bg-transparent"
-                        onClick={() => {
-                          setInput(question)
-                          setTimeout(() => handleSend(), 100)
-                        }}
+                        onClick={() => sendQuickQuestion(question)}
                       >
                         <Sparkles className="h-3 w-3 mr-2 shrink-0" />
                         <span className="text-xs">{question}</span>
@@ -224,23 +215,23 @@ export default function AssistentePage() {
               )}
 
               <div className="border-t p-4">
-                <div className="flex gap-2">
+                <form onSubmit={handleSubmit} className="flex gap-2">
                   <Input
                     placeholder="Digite sua mensagem..."
                     value={input}
                     onChange={(e) => setInput(e.target.value)}
-                    onKeyPress={handleKeyPress}
                     className="flex-1"
+                    disabled={isLoading}
                   />
-                  <Button onClick={handleSend} disabled={!input.trim() || isTyping}>
+                  <Button type="submit" disabled={!input.trim() || isLoading}>
                     <Send className="h-4 w-4" />
                   </Button>
-                </div>
+                </form>
               </div>
             </Card>
 
             <p className="text-center text-xs text-muted-foreground mt-4">
-              Este é um assistente simulado para demonstração. Em produção, seria integrado com IA real.
+              Assistente com IA real usando GPT-4o-mini. Respostas em tempo real com streaming.
             </p>
           </div>
         </div>
