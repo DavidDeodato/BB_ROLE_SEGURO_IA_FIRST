@@ -28,3 +28,14 @@ Continue building your app on:
 2. Deploy your chats from the v0 interface
 3. Changes are automatically pushed to this repository
 4. Vercel deploys the latest version from this repository
+
+## Ambiente (.env)
+
+Para rodar localmente e em produção sem expor segredos:
+
+1. Copie `env.example` para `.env.local`
+2. Defina a variável:
+   - `OPENAI_API_KEY=...` (chave da OpenAI)
+3. Não commite `.env.local` (já está no `.gitignore`).
+
+Observação: A rota `app/api/chat/route.ts` lê a chave via `process.env.OPENAI_API_KEY`.

@@ -1,9 +1,18 @@
+declare const process: { env: { OPENAI_API_KEY?: string } }
 export const maxDuration = 30
 
-const OPENAI_API_KEY = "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"
+const OPENAI_API_KEY = process.env.OPENAI_API_KEY
 
 export async function POST(req: Request) {
   const { messages } = await req.json()
+
+  if (!OPENAI_API_KEY) {
+    console.error("[chat] Missing OPENAI_API_KEY env var")
+    return new Response(JSON.stringify({ error: "Server misconfiguration" }), {
+      status: 500,
+      headers: { "Content-Type": "application/json" },
+    })
+  }
 
   const systemMessage = {
     role: "system",
