@@ -11,6 +11,9 @@ export const metadata: Metadata = {
   title: "BB Rolê Seguro - Proteção inteligente para o seu rolê",
   description: "Microseguro contextual integrado aos seus eventos favoritos",
   generator: "v0.app",
+  icons: {
+    icon: "/images/role-seguro-logo.png",
+  },
 }
 
 export default function RootLayout({
