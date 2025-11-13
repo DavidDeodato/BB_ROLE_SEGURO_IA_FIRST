@@ -35,9 +35,9 @@ export default function CheckinPage({ params }: { params: Promise<{ id: string }
     return (
       <div className="min-h-screen flex flex-col">
         <Header />
-        <main className="flex-1 container mx-auto px-4 py-12 flex items-center justify-center">
+        <main className="flex-1 container mx-auto px-4 py-8 sm:py-12 flex items-center justify-center">
           <Card className="max-w-md w-full">
-            <CardContent className="p-12 text-center space-y-6">
+            <CardContent className="p-8 sm:p-12 text-center space-y-4 sm:space-y-6">
               <div className="flex justify-center">
                 <div className="relative">
                   <div className="h-20 w-20 rounded-full border-4 border-primary border-t-transparent animate-spin" />
@@ -59,32 +59,32 @@ export default function CheckinPage({ params }: { params: Promise<{ id: string }
   return (
     <div className="min-h-screen flex flex-col">
       <Header />
-      <main className="flex-1 container mx-auto px-4 py-12 flex items-center justify-center">
+      <main className="flex-1 container mx-auto px-4 py-8 sm:py-12 flex items-center justify-center">
         <Card className="max-w-2xl w-full">
-          <CardContent className="p-8 md:p-12 space-y-6">
-            <div className="text-center space-y-4">
+          <CardContent className="p-6 sm:p-8 md:p-12 space-y-4 sm:space-y-6">
+            <div className="text-center space-y-3 sm:space-y-4">
               <div className="flex justify-center">
-                <CheckCircle className="h-20 w-20 text-primary animate-in zoom-in" />
+                <CheckCircle className="h-16 w-16 sm:h-20 sm:w-20 text-primary animate-in zoom-in" />
               </div>
 
               <div className="space-y-2">
-                <Badge className="text-lg px-4 py-2">Check-in validado</Badge>
-                <h1 className="text-3xl md:text-4xl font-bold">{event.name}</h1>
-                <p className="text-muted-foreground">Aproveite o evento!</p>
+                <Badge className="text-base sm:text-lg px-3 py-1.5 sm:px-4 sm:py-2">Check-in validado</Badge>
+                <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold text-balance px-4">{event.name}</h1>
+                <p className="text-sm sm:text-base text-muted-foreground">Aproveite o evento!</p>
               </div>
             </div>
 
             <Card className="border-2 border-primary/30 bg-gradient-to-br from-primary/10 to-accent/10">
-              <CardContent className="p-6 space-y-4">
+              <CardContent className="p-4 sm:p-6 space-y-4">
                 <div className="flex items-center gap-3">
-                  <Shield className="h-12 w-12 text-primary animate-pulse" />
+                  <Shield className="h-10 w-10 sm:h-12 sm:w-12 text-primary animate-pulse shrink-0" />
                   <div className="flex-1">
-                    <p className="font-bold text-xl text-primary">Cobertura ativa</p>
-                    <p className="text-sm text-muted-foreground">Você está protegido pelo BB Rolê Seguro</p>
+                    <p className="font-bold text-lg sm:text-xl text-primary">Cobertura ativa</p>
+                    <p className="text-xs sm:text-sm text-muted-foreground">Você está protegido pelo BB Rolê Seguro</p>
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div className="p-3 bg-background/60 rounded-lg">
                     <div className="flex items-center gap-2 mb-1">
                       <MapPin className="h-4 w-4 text-primary" />
@@ -101,12 +101,12 @@ export default function CheckinPage({ params }: { params: Promise<{ id: string }
                   </div>
                 </div>
 
-                <div className="p-4 bg-accent/20 rounded-lg border border-accent/30">
+                <div className="p-3 sm:p-4 bg-accent/20 rounded-lg border border-accent/30">
                   <div className="flex items-start gap-2">
                     <AlertCircle className="h-5 w-5 text-accent shrink-0 mt-0.5" />
                     <div className="text-sm space-y-1">
                       <p className="font-medium">Em caso de incidente:</p>
-                      <p className="text-muted-foreground">
+                      <p className="text-muted-foreground text-xs sm:text-sm leading-relaxed">
                         Acesse imediatamente o Assistente Rolê Seguro para ser guiado passo a passo. Quanto mais rápido
                         agir, melhor!
                       </p>
@@ -117,10 +117,10 @@ export default function CheckinPage({ params }: { params: Promise<{ id: string }
             </Card>
 
             <div className="flex flex-col sm:flex-row gap-3">
-              <Button asChild variant="outline" className="flex-1 bg-transparent">
+              <Button asChild variant="outline" className="flex-1 bg-transparent h-11 sm:h-auto text-sm sm:text-base">
                 <Link href="/role-seguro/como-usar">Ver como usar o Rolê Seguro</Link>
               </Button>
-              <Button asChild className="flex-1">
+              <Button asChild className="flex-1 h-11 sm:h-auto text-sm sm:text-base">
                 <Link href="/role-seguro/assistente">
                   <Shield className="h-4 w-4 mr-2" />
                   Abrir Assistente
@@ -128,7 +128,7 @@ export default function CheckinPage({ params }: { params: Promise<{ id: string }
               </Button>
             </div>
 
-            <p className="text-center text-xs text-muted-foreground pt-4">
+            <p className="text-center text-xs text-muted-foreground pt-2 sm:pt-4 px-4">
               Você pode acessar o assistente e todas as informações do seguro a qualquer momento através do menu.
             </p>
           </CardContent>

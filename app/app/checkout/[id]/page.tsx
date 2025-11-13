@@ -54,22 +54,22 @@ export default function CheckoutPage({ params }: { params: { id: string } }) {
   return (
     <div className="min-h-screen flex flex-col">
       <Header />
-      <main className="flex-1 container mx-auto px-4 py-12">
+      <main className="flex-1 container mx-auto px-4 py-6 sm:py-8 lg:py-12">
         <div className="max-w-5xl mx-auto">
-          <h1 className="text-3xl font-bold mb-8">Finalizar compra</h1>
+          <h1 className="text-2xl sm:text-3xl font-bold mb-6 sm:mb-8">Finalizar compra</h1>
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            <div className="lg:col-span-2 space-y-6">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8">
+            <div className="lg:col-span-2 space-y-4 sm:space-y-6">
               <Card className="border-2">
-                <CardHeader className="pb-4">
-                  <CardTitle className="flex items-center gap-2">
+                <CardHeader className="pb-3 sm:pb-4 px-4 sm:px-6 pt-4 sm:pt-6">
+                  <CardTitle className="flex items-center gap-2 text-lg sm:text-xl">
                     <Calendar className="h-5 w-5 text-primary" />
                     Resumo do evento
                   </CardTitle>
                 </CardHeader>
-                <CardContent className="space-y-4">
+                <CardContent className="space-y-4 px-4 sm:px-6 pb-4 sm:pb-6">
                   <div>
-                    <h3 className="font-bold text-xl mb-3">{event.name}</h3>
+                    <h3 className="font-bold text-lg sm:text-xl mb-2 sm:mb-3 text-balance">{event.name}</h3>
                     <div className="flex flex-col gap-2.5 text-sm">
                       <div className="flex items-center gap-2.5 text-muted-foreground">
                         <Calendar className="h-4 w-4" />
@@ -84,31 +84,35 @@ export default function CheckoutPage({ params }: { params: { id: string } }) {
                   <div className="pt-3 border-t">
                     <div className="flex items-baseline justify-between">
                       <span className="text-sm text-muted-foreground">Valor do ingresso</span>
-                      <span className="text-2xl font-bold">R$ {event.price.toFixed(2)}</span>
+                      <span className="text-xl sm:text-2xl font-bold">R$ {event.price.toFixed(2)}</span>
                     </div>
                   </div>
                 </CardContent>
               </Card>
 
               <Card className="border-2">
-                <CardHeader>
-                  <CardTitle>Seus dados</CardTitle>
+                <CardHeader className="px-4 sm:px-6 pt-4 sm:pt-6">
+                  <CardTitle className="text-lg sm:text-xl">Seus dados</CardTitle>
                 </CardHeader>
-                <CardContent>
+                <CardContent className="px-4 sm:px-6 pb-4 sm:pb-6">
                   <form onSubmit={handleSubmit} className="space-y-4">
                     <div>
-                      <Label htmlFor="name">Nome completo</Label>
+                      <Label htmlFor="name" className="text-sm sm:text-base">
+                        Nome completo
+                      </Label>
                       <Input
                         id="name"
                         placeholder="Seu nome"
                         value={formData.name}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                         required
-                        className="mt-1.5"
+                        className="mt-1.5 h-11 sm:h-10 text-base"
                       />
                     </div>
                     <div>
-                      <Label htmlFor="email">E-mail</Label>
+                      <Label htmlFor="email" className="text-sm sm:text-base">
+                        E-mail
+                      </Label>
                       <Input
                         id="email"
                         type="email"
@@ -116,7 +120,7 @@ export default function CheckoutPage({ params }: { params: { id: string } }) {
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                         required
-                        className="mt-1.5"
+                        className="mt-1.5 h-11 sm:h-10 text-base"
                       />
                     </div>
                   </form>
@@ -124,7 +128,7 @@ export default function CheckoutPage({ params }: { params: { id: string } }) {
               </Card>
 
               <Card className="border-2 border-primary/40 bg-gradient-to-br from-primary/5 via-transparent to-accent/5 shadow-lg">
-                <CardHeader className="pb-3">
+                <CardHeader className="pb-3 px-4 sm:px-6 pt-4 sm:pt-6">
                   <div className="flex items-start gap-3">
                     <div className="p-2.5 bg-primary/10 rounded-xl">
                       <Shield className="h-7 w-7 text-primary" />
@@ -138,21 +142,21 @@ export default function CheckoutPage({ params }: { params: { id: string } }) {
                     </div>
                   </div>
                 </CardHeader>
-                <CardContent className="space-y-5">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                    <div className="flex items-center gap-2.5 p-3 bg-background/80 rounded-lg border">
+                <CardContent className="space-y-4 sm:space-y-5 px-4 sm:px-6 pb-4 sm:pb-6">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-2.5">
+                    <div className="flex items-center gap-2.5 p-3 sm:p-4 bg-background/80 rounded-lg border">
                       <div className="h-2 w-2 rounded-full bg-primary shrink-0" />
                       <span className="text-sm font-medium">Roubo do celular</span>
                     </div>
-                    <div className="flex items-center gap-2.5 p-3 bg-background/80 rounded-lg border">
+                    <div className="flex items-center gap-2.5 p-3 sm:p-4 bg-background/80 rounded-lg border">
                       <div className="h-2 w-2 rounded-full bg-primary shrink-0" />
                       <span className="text-sm font-medium">Transações sob coação</span>
                     </div>
-                    <div className="flex items-center gap-2.5 p-3 bg-background/80 rounded-lg border">
+                    <div className="flex items-center gap-2.5 p-3 sm:p-4 bg-background/80 rounded-lg border">
                       <div className="h-2 w-2 rounded-full bg-primary shrink-0" />
                       <span className="text-sm font-medium">Assistência digital</span>
                     </div>
-                    <div className="flex items-center gap-2.5 p-3 bg-background/80 rounded-lg border">
+                    <div className="flex items-center gap-2.5 p-3 sm:p-4 bg-background/80 rounded-lg border">
                       <div className="h-2 w-2 rounded-full bg-primary shrink-0" />
                       <span className="text-sm font-medium">Suporte especializado</span>
                     </div>
@@ -163,7 +167,7 @@ export default function CheckoutPage({ params }: { params: { id: string } }) {
                       type="button"
                       variant={insuranceEnabled ? "default" : "outline"}
                       size="lg"
-                      className="w-full h-auto py-4 text-base"
+                      className="w-full h-auto py-3.5 sm:py-4 text-base"
                       onClick={() => setInsuranceEnabled(!insuranceEnabled)}
                     >
                       <Shield className="h-5 w-5 mr-2" />
@@ -172,15 +176,18 @@ export default function CheckoutPage({ params }: { params: { id: string } }) {
 
                     {insuranceEnabled && (
                       <div className="space-y-4 animate-in fade-in slide-in-from-top-3 duration-300">
-                        <div className="p-4 bg-primary/10 rounded-xl border border-primary/20">
-                          <Label htmlFor="phoneValue" className="text-base font-semibold flex items-center gap-2 mb-3">
+                        <div className="p-3 sm:p-4 bg-primary/10 rounded-xl border border-primary/20">
+                          <Label
+                            htmlFor="phoneValue"
+                            className="text-base font-semibold flex items-center gap-2 mb-2 sm:mb-3"
+                          >
                             <Smartphone className="h-5 w-5 text-primary" />
                             Qual o valor do seu celular?
                           </Label>
-                          <p className="text-xs text-muted-foreground mb-3">
+                          <p className="text-xs text-muted-foreground mb-3 leading-relaxed">
                             O valor da proteção é calculado em 1% do valor do aparelho (mín. R$3,20 | máx. R$15,00)
                           </p>
-                          <div className="flex gap-3">
+                          <div className="flex gap-2 sm:gap-3">
                             <div className="flex-1">
                               <Input
                                 id="phoneValue"
@@ -190,15 +197,17 @@ export default function CheckoutPage({ params }: { params: { id: string } }) {
                                 onChange={(e) => setPhoneValue(e.target.value)}
                                 min="0"
                                 step="100"
-                                className="h-12 text-base"
+                                className="h-11 sm:h-12 text-base"
                                 required={insuranceEnabled}
                               />
                             </div>
                             {phoneValue && Number.parseFloat(phoneValue) > 0 && (
-                              <div className="flex items-center px-4 bg-accent/20 rounded-lg border border-accent/30 animate-in fade-in slide-in-from-right-2">
+                              <div className="flex items-center px-3 sm:px-4 bg-accent/20 rounded-lg border border-accent/30 animate-in fade-in slide-in-from-right-2">
                                 <div className="text-center">
                                   <div className="text-xs text-muted-foreground">Proteção</div>
-                                  <div className="text-lg font-bold text-accent">R$ {insurancePrice.toFixed(2)}</div>
+                                  <div className="text-base sm:text-lg font-bold text-accent whitespace-nowrap">
+                                    R$ {insurancePrice.toFixed(2)}
+                                  </div>
                                 </div>
                               </div>
                             )}
@@ -223,13 +232,13 @@ export default function CheckoutPage({ params }: { params: { id: string } }) {
                   </div>
 
                   <div className="flex flex-col sm:flex-row gap-2">
-                    <Button asChild variant="outline" size="sm" className="flex-1 bg-background/50">
+                    <Button asChild variant="outline" size="sm" className="flex-1 bg-background/50 h-10 text-sm">
                       <Link href="/role-seguro">
                         <Info className="h-4 w-4 mr-2" />
                         Saiba mais sobre o seguro
                       </Link>
                     </Button>
-                    <Button asChild variant="outline" size="sm" className="flex-1 bg-background/50">
+                    <Button asChild variant="outline" size="sm" className="flex-1 bg-background/50 h-10 text-sm">
                       <Link href="/role-seguro/assistente">
                         <MessageCircle className="h-4 w-4 mr-2" />
                         Falar com o assistente
@@ -241,11 +250,11 @@ export default function CheckoutPage({ params }: { params: { id: string } }) {
             </div>
 
             <div className="lg:col-span-1">
-              <Card className="sticky top-20 border-2 shadow-lg">
-                <CardHeader className="pb-4">
-                  <CardTitle>Resumo do pedido</CardTitle>
+              <Card className="lg:sticky lg:top-20 border-2 shadow-lg">
+                <CardHeader className="pb-3 sm:pb-4 px-4 sm:px-6 pt-4 sm:pt-6">
+                  <CardTitle className="text-lg sm:text-xl">Resumo do pedido</CardTitle>
                 </CardHeader>
-                <CardContent className="space-y-5">
+                <CardContent className="space-y-4 sm:space-y-5 px-4 sm:px-6 pb-4 sm:pb-6">
                   <div className="space-y-3 pb-4 border-b">
                     <div className="flex justify-between items-center">
                       <span className="text-sm text-muted-foreground">Ingresso</span>
@@ -262,13 +271,13 @@ export default function CheckoutPage({ params }: { params: { id: string } }) {
                     )}
                   </div>
                   <div className="flex justify-between items-baseline">
-                    <span className="font-bold text-lg">Total</span>
-                    <span className="text-3xl font-bold text-primary">R$ {total.toFixed(2)}</span>
+                    <span className="font-bold text-base sm:text-lg">Total</span>
+                    <span className="text-2xl sm:text-3xl font-bold text-primary">R$ {total.toFixed(2)}</span>
                   </div>
                   <Button
                     onClick={handleSubmit}
                     size="lg"
-                    className="w-full h-12 text-base"
+                    className="w-full h-12 sm:h-12 text-base"
                     disabled={!formData.name || !formData.email || (insuranceEnabled && !phoneValue)}
                   >
                     Finalizar compra

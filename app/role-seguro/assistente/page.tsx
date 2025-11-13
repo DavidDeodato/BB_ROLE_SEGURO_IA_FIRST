@@ -166,37 +166,42 @@ export default function AssistentePage() {
     <div className="min-h-screen flex flex-col bg-background">
       <Header />
       <main className="flex-1 bg-muted/30">
-        <section className="bg-gradient-to-br from-primary/10 to-accent/10 py-12 border-b">
+        <section className="bg-gradient-to-br from-primary/10 to-accent/10 py-8 sm:py-10 lg:py-12 border-b">
           <div className="container mx-auto px-4">
-            <div className="flex items-center justify-center gap-3 mb-3">
-              <div className="h-12 w-12 rounded-full bg-primary/20 flex items-center justify-center">
-                <Bot className="h-6 w-6 text-primary" />
+            <div className="flex items-center justify-center gap-2 sm:gap-3 mb-2 sm:mb-3">
+              <div className="h-10 w-10 sm:h-12 sm:w-12 rounded-full bg-primary/20 flex items-center justify-center shrink-0">
+                <Bot className="h-5 w-5 sm:h-6 sm:w-6 text-primary" />
               </div>
               <div>
-                <Badge className="mb-1">Inteligência Artificial</Badge>
-                <h1 className="text-2xl md:text-3xl font-bold">Assistente Rolê Seguro</h1>
+                <Badge className="mb-1 text-xs">Inteligência Artificial</Badge>
+                <h1 className="text-xl sm:text-2xl md:text-3xl font-bold">Assistente Rolê Seguro</h1>
               </div>
             </div>
-            <p className="text-center text-muted-foreground">Tire suas dúvidas e receba orientação em tempo real</p>
+            <p className="text-center text-sm sm:text-base text-muted-foreground px-4">
+              Tire suas dúvidas e receba orientação em tempo real
+            </p>
           </div>
         </section>
 
-        <div className="container mx-auto px-4 py-8">
+        <div className="container mx-auto px-4 py-4 sm:py-6 lg:py-8">
           <div className="max-w-4xl mx-auto">
-            <Card className="flex flex-col h-[600px]">
-              <CardContent ref={messagesContainerRef} className="flex-1 p-6 overflow-y-auto space-y-4">
+            <Card className="flex flex-col h-[calc(100vh-280px)] sm:h-[600px]">
+              <CardContent
+                ref={messagesContainerRef}
+                className="flex-1 p-3 sm:p-4 lg:p-6 overflow-y-auto space-y-3 sm:space-y-4"
+              >
                 {messages.map((message) => (
                   <div
                     key={message.id}
-                    className={`flex gap-3 ${message.role === "user" ? "justify-end" : "justify-start"}`}
+                    className={`flex gap-2 sm:gap-3 ${message.role === "user" ? "justify-end" : "justify-start"}`}
                   >
                     {message.role === "assistant" && (
-                      <div className="h-8 w-8 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
-                        <Bot className="h-5 w-5 text-primary" />
+                      <div className="h-7 w-7 sm:h-8 sm:w-8 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
+                        <Bot className="h-4 w-4 sm:h-5 sm:w-5 text-primary" />
                       </div>
                     )}
                     <div
-                      className={`max-w-[80%] rounded-2xl px-4 py-3 ${
+                      className={`max-w-[85%] sm:max-w-[80%] rounded-2xl px-3 py-2.5 sm:px-4 sm:py-3 ${
                         message.role === "user" ? "bg-primary text-primary-foreground" : "bg-muted"
                       }`}
                     >
@@ -207,18 +212,18 @@ export default function AssistentePage() {
                       )}
                     </div>
                     {message.role === "user" && (
-                      <div className="h-8 w-8 rounded-full bg-accent/20 flex items-center justify-center shrink-0">
-                        <Shield className="h-5 w-5 text-accent" />
+                      <div className="h-7 w-7 sm:h-8 sm:w-8 rounded-full bg-accent/20 flex items-center justify-center shrink-0">
+                        <Shield className="h-4 w-4 sm:h-5 sm:w-5 text-accent" />
                       </div>
                     )}
                   </div>
                 ))}
                 {isLoading && (
-                  <div className="flex gap-3 justify-start">
-                    <div className="h-8 w-8 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
-                      <Bot className="h-5 w-5 text-primary" />
+                  <div className="flex gap-2 sm:gap-3 justify-start">
+                    <div className="h-7 w-7 sm:h-8 sm:w-8 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
+                      <Bot className="h-4 w-4 sm:h-5 sm:w-5 text-primary" />
                     </div>
-                    <div className="bg-muted rounded-2xl px-4 py-3">
+                    <div className="bg-muted rounded-2xl px-3 py-2.5 sm:px-4 sm:py-3">
                       <div className="flex gap-1">
                         <div
                           className="h-2 w-2 rounded-full bg-muted-foreground/40 animate-bounce"
@@ -240,15 +245,15 @@ export default function AssistentePage() {
               </CardContent>
 
               {messages.length === 1 && (
-                <div className="px-6 pb-4">
-                  <p className="text-xs text-muted-foreground mb-3">Perguntas frequentes:</p>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
+                <div className="px-3 sm:px-4 lg:px-6 pb-3 sm:pb-4">
+                  <p className="text-xs text-muted-foreground mb-2 sm:mb-3">Perguntas frequentes:</p>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                     {quickQuestions.map((question, index) => (
                       <Button
                         key={index}
                         variant="outline"
                         size="sm"
-                        className="justify-start text-left h-auto py-2 px-3 whitespace-normal bg-transparent"
+                        className="justify-start text-left h-auto py-2.5 sm:py-2 px-3 whitespace-normal bg-transparent"
                         onClick={() => sendQuickQuestion(question)}
                       >
                         <Sparkles className="h-3 w-3 mr-2 shrink-0" />
@@ -259,23 +264,27 @@ export default function AssistentePage() {
                 </div>
               )}
 
-              <div className="border-t p-4">
+              <div className="border-t p-3 sm:p-4">
                 <form onSubmit={handleSubmit} className="flex gap-2">
                   <Input
                     placeholder="Digite sua mensagem..."
                     value={input}
                     onChange={(e) => setInput(e.target.value)}
-                    className="flex-1"
+                    className="flex-1 h-11 sm:h-10 text-base"
                     disabled={isLoading}
                   />
-                  <Button type="submit" disabled={!input.trim() || isLoading}>
+                  <Button
+                    type="submit"
+                    disabled={!input.trim() || isLoading}
+                    className="h-11 w-11 sm:h-10 sm:w-10 shrink-0"
+                  >
                     <Send className="h-4 w-4" />
                   </Button>
                 </form>
               </div>
             </Card>
 
-            <p className="text-center text-xs text-muted-foreground mt-4">
+            <p className="text-center text-xs text-muted-foreground mt-3 sm:mt-4 px-4">
               Assistente com IA real usando GPT-4o-mini. Respostas em tempo real com streaming.
             </p>
           </div>

@@ -78,27 +78,27 @@ export default function SinistroPage() {
     <div className="min-h-screen flex flex-col">
       <Header />
       <main className="flex-1">
-        <section className="bg-gradient-to-br from-destructive/10 to-muted py-16">
+        <section className="bg-gradient-to-br from-destructive/10 to-muted py-10 sm:py-12 lg:py-16">
           <div className="container mx-auto px-4 text-center">
-            <Badge variant="destructive" className="mb-4">
+            <Badge variant="destructive" className="mb-3 sm:mb-4">
               Abertura de Sinistro
             </Badge>
-            <h1 className="text-4xl md:text-5xl font-bold mb-4">Abrir sinistro</h1>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-3 sm:mb-4">Abrir sinistro</h1>
+            <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto px-4">
               Preencha os dados e envie as evidências para análise
             </p>
           </div>
         </section>
 
-        <section className="container mx-auto px-4 py-16">
+        <section className="container mx-auto px-4 py-8 sm:py-12 lg:py-16">
           <div className="max-w-4xl mx-auto">
-            <Card className="mb-8 border-l-4 border-l-destructive">
-              <CardContent className="p-6">
-                <div className="flex items-start gap-4">
-                  <AlertCircle className="h-6 w-6 text-destructive shrink-0 mt-1" />
+            <Card className="mb-6 sm:mb-8 border-l-4 border-l-destructive">
+              <CardContent className="p-4 sm:p-6">
+                <div className="flex items-start gap-3 sm:gap-4">
+                  <AlertCircle className="h-5 w-5 sm:h-6 sm:w-6 text-destructive shrink-0 mt-0.5 sm:mt-1" />
                   <div>
-                    <h3 className="font-bold text-lg mb-2">Antes de começar</h3>
-                    <ul className="text-sm text-muted-foreground space-y-1">
+                    <h3 className="font-bold text-base sm:text-lg mb-2">Antes de começar</h3>
+                    <ul className="text-sm text-muted-foreground space-y-1 leading-relaxed">
                       <li>• Você tem até 48 horas após o incidente para enviar o sinistro</li>
                       <li>• Todas as evidências obrigatórias devem ser anexadas</li>
                       <li>• Certifique-se de que já fez o bloqueio do aparelho e o BO</li>
@@ -109,14 +109,16 @@ export default function SinistroPage() {
               </CardContent>
             </Card>
 
-            <form onSubmit={handleSubmit} className="space-y-6">
+            <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-6">
               <Card>
-                <CardHeader>
-                  <CardTitle>Informações do evento</CardTitle>
+                <CardHeader className="px-4 sm:px-6 pt-4 sm:pt-6">
+                  <CardTitle className="text-lg sm:text-xl">Informações do evento</CardTitle>
                 </CardHeader>
-                <CardContent className="space-y-4">
+                <CardContent className="space-y-4 px-4 sm:px-6 pb-4 sm:pb-6">
                   <div>
-                    <Label htmlFor="eventName">Nome do evento *</Label>
+                    <Label htmlFor="eventName" className="text-sm sm:text-base">
+                      Nome do evento *
+                    </Label>
                     <Input
                       id="eventName"
                       name="eventName"
@@ -124,11 +126,14 @@ export default function SinistroPage() {
                       value={formData.eventName}
                       onChange={handleInputChange}
                       required
+                      className="h-11 sm:h-10 text-base mt-1.5"
                     />
                   </div>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <Label htmlFor="incidentDate">Data do incidente *</Label>
+                      <Label htmlFor="incidentDate" className="text-sm sm:text-base">
+                        Data do incidente *
+                      </Label>
                       <Input
                         id="incidentDate"
                         name="incidentDate"
@@ -136,10 +141,13 @@ export default function SinistroPage() {
                         value={formData.incidentDate}
                         onChange={handleInputChange}
                         required
+                        className="h-11 sm:h-10 text-base mt-1.5"
                       />
                     </div>
                     <div>
-                      <Label htmlFor="incidentTime">Horário aproximado *</Label>
+                      <Label htmlFor="incidentTime" className="text-sm sm:text-base">
+                        Horário aproximado *
+                      </Label>
                       <Input
                         id="incidentTime"
                         name="incidentTime"
@@ -147,6 +155,7 @@ export default function SinistroPage() {
                         value={formData.incidentTime}
                         onChange={handleInputChange}
                         required
+                        className="h-11 sm:h-10 text-base mt-1.5"
                       />
                     </div>
                   </div>
@@ -154,11 +163,13 @@ export default function SinistroPage() {
               </Card>
 
               <Card>
-                <CardHeader>
-                  <CardTitle>Descrição do ocorrido</CardTitle>
+                <CardHeader className="px-4 sm:px-6 pt-4 sm:pt-6">
+                  <CardTitle className="text-lg sm:text-xl">Descrição do ocorrido</CardTitle>
                 </CardHeader>
-                <CardContent>
-                  <Label htmlFor="description">Relate com detalhes o que aconteceu *</Label>
+                <CardContent className="px-4 sm:px-6 pb-4 sm:pb-6">
+                  <Label htmlFor="description" className="text-sm sm:text-base">
+                    Relate com detalhes o que aconteceu *
+                  </Label>
                   <Textarea
                     id="description"
                     name="description"
@@ -167,7 +178,7 @@ export default function SinistroPage() {
                     onChange={handleInputChange}
                     rows={6}
                     required
-                    className="mt-2"
+                    className="mt-2 text-base"
                   />
                   <p className="text-xs text-muted-foreground mt-2">
                     Mínimo 100 caracteres. Seja o mais específico possível.
@@ -176,13 +187,15 @@ export default function SinistroPage() {
               </Card>
 
               <Card>
-                <CardHeader>
-                  <CardTitle>Informações do aparelho</CardTitle>
+                <CardHeader className="px-4 sm:px-6 pt-4 sm:pt-6">
+                  <CardTitle className="text-lg sm:text-xl">Informações do aparelho</CardTitle>
                 </CardHeader>
-                <CardContent className="space-y-4">
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <CardContent className="space-y-4 px-4 sm:px-6 pb-4 sm:pb-6">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <Label htmlFor="phoneModel">Modelo do celular *</Label>
+                      <Label htmlFor="phoneModel" className="text-sm sm:text-base">
+                        Modelo do celular *
+                      </Label>
                       <Input
                         id="phoneModel"
                         name="phoneModel"
@@ -190,16 +203,20 @@ export default function SinistroPage() {
                         value={formData.phoneModel}
                         onChange={handleInputChange}
                         required
+                        className="h-11 sm:h-10 text-base mt-1.5"
                       />
                     </div>
                     <div>
-                      <Label htmlFor="imei">IMEI (se souber)</Label>
+                      <Label htmlFor="imei" className="text-sm sm:text-base">
+                        IMEI (se souber)
+                      </Label>
                       <Input
                         id="imei"
                         name="imei"
                         placeholder="15 dígitos"
                         value={formData.imei}
                         onChange={handleInputChange}
+                        className="h-11 sm:h-10 text-base mt-1.5"
                       />
                     </div>
                   </div>
@@ -207,13 +224,15 @@ export default function SinistroPage() {
               </Card>
 
               <Card>
-                <CardHeader>
-                  <CardTitle>Protocolos obrigatórios</CardTitle>
+                <CardHeader className="px-4 sm:px-6 pt-4 sm:pt-6">
+                  <CardTitle className="text-lg sm:text-xl">Protocolos obrigatórios</CardTitle>
                 </CardHeader>
-                <CardContent className="space-y-4">
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <CardContent className="space-y-4 px-4 sm:px-6 pb-4 sm:pb-6">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <Label htmlFor="boNumber">Número do Boletim de Ocorrência *</Label>
+                      <Label htmlFor="boNumber" className="text-sm sm:text-base">
+                        Número do Boletim de Ocorrência *
+                      </Label>
                       <Input
                         id="boNumber"
                         name="boNumber"
@@ -221,10 +240,13 @@ export default function SinistroPage() {
                         value={formData.boNumber}
                         onChange={handleInputChange}
                         required
+                        className="h-11 sm:h-10 text-base mt-1.5"
                       />
                     </div>
                     <div>
-                      <Label htmlFor="carrierProtocol">Protocolo da operadora (Celular Seguro) *</Label>
+                      <Label htmlFor="carrierProtocol" className="text-sm sm:text-base">
+                        Protocolo da operadora (Celular Seguro) *
+                      </Label>
                       <Input
                         id="carrierProtocol"
                         name="carrierProtocol"
@@ -232,6 +254,7 @@ export default function SinistroPage() {
                         value={formData.carrierProtocol}
                         onChange={handleInputChange}
                         required
+                        className="h-11 sm:h-10 text-base mt-1.5"
                       />
                     </div>
                   </div>
@@ -239,16 +262,18 @@ export default function SinistroPage() {
               </Card>
 
               <Card>
-                <CardHeader>
-                  <CardTitle>Evidências (arquivos)</CardTitle>
+                <CardHeader className="px-4 sm:px-6 pt-4 sm:pt-6">
+                  <CardTitle className="text-lg sm:text-xl">Evidências (arquivos)</CardTitle>
                 </CardHeader>
-                <CardContent className="space-y-4">
+                <CardContent className="space-y-4 px-4 sm:px-6 pb-4 sm:pb-6">
                   <div>
-                    <Label htmlFor="blockageProof">Print do bloqueio do aparelho *</Label>
+                    <Label htmlFor="blockageProof" className="text-sm sm:text-base">
+                      Print do bloqueio do aparelho *
+                    </Label>
                     <div className="mt-2">
-                      <label className="flex items-center gap-2 p-4 border-2 border-dashed rounded-lg cursor-pointer hover:bg-muted/50 transition-colors">
-                        <Upload className="h-5 w-5 text-muted-foreground" />
-                        <span className="text-sm">
+                      <label className="flex items-center gap-2 sm:gap-3 p-4 sm:p-4 border-2 border-dashed rounded-lg cursor-pointer hover:bg-muted/50 transition-colors active:bg-muted">
+                        <Upload className="h-5 w-5 text-muted-foreground shrink-0" />
+                        <span className="text-sm flex-1 truncate">
                           {files.blockageProof ? files.blockageProof.name : "Clique para fazer upload"}
                         </span>
                         <input
@@ -263,11 +288,13 @@ export default function SinistroPage() {
                   </div>
 
                   <div>
-                    <Label htmlFor="boDocument">Documento do BO (PDF ou imagem) *</Label>
+                    <Label htmlFor="boDocument" className="text-sm sm:text-base">
+                      Documento do BO (PDF ou imagem) *
+                    </Label>
                     <div className="mt-2">
-                      <label className="flex items-center gap-2 p-4 border-2 border-dashed rounded-lg cursor-pointer hover:bg-muted/50 transition-colors">
-                        <Upload className="h-5 w-5 text-muted-foreground" />
-                        <span className="text-sm">
+                      <label className="flex items-center gap-2 sm:gap-3 p-4 sm:p-4 border-2 border-dashed rounded-lg cursor-pointer hover:bg-muted/50 transition-colors active:bg-muted">
+                        <Upload className="h-5 w-5 text-muted-foreground shrink-0" />
+                        <span className="text-sm flex-1 truncate">
                           {files.boDocument ? files.boDocument.name : "Clique para fazer upload"}
                         </span>
                         <input
@@ -282,11 +309,13 @@ export default function SinistroPage() {
                   </div>
 
                   <div>
-                    <Label htmlFor="carrierProtocolFile">Comprovante do protocolo da operadora</Label>
+                    <Label htmlFor="carrierProtocolFile" className="text-sm sm:text-base">
+                      Comprovante do protocolo da operadora
+                    </Label>
                     <div className="mt-2">
-                      <label className="flex items-center gap-2 p-4 border-2 border-dashed rounded-lg cursor-pointer hover:bg-muted/50 transition-colors">
-                        <Upload className="h-5 w-5 text-muted-foreground" />
-                        <span className="text-sm">
+                      <label className="flex items-center gap-2 sm:gap-3 p-4 sm:p-4 border-2 border-dashed rounded-lg cursor-pointer hover:bg-muted/50 transition-colors active:bg-muted">
+                        <Upload className="h-5 w-5 text-muted-foreground shrink-0" />
+                        <span className="text-sm flex-1 truncate">
                           {files.carrierProtocol ? files.carrierProtocol.name : "Opcional - Clique para fazer upload"}
                         </span>
                         <input
@@ -301,11 +330,13 @@ export default function SinistroPage() {
                   </div>
 
                   <div>
-                    <Label htmlFor="photos">Fotos adicionais (local, etc)</Label>
+                    <Label htmlFor="photos" className="text-sm sm:text-base">
+                      Fotos adicionais (local, etc)
+                    </Label>
                     <div className="mt-2">
-                      <label className="flex items-center gap-2 p-4 border-2 border-dashed rounded-lg cursor-pointer hover:bg-muted/50 transition-colors">
-                        <Upload className="h-5 w-5 text-muted-foreground" />
-                        <span className="text-sm">
+                      <label className="flex items-center gap-2 sm:gap-3 p-4 sm:p-4 border-2 border-dashed rounded-lg cursor-pointer hover:bg-muted/50 transition-colors active:bg-muted">
+                        <Upload className="h-5 w-5 text-muted-foreground shrink-0" />
+                        <span className="text-sm flex-1 truncate">
                           {files.photos
                             ? `${files.photos.length} arquivo(s) selecionado(s)`
                             : "Opcional - Múltiplas fotos"}
@@ -325,19 +356,24 @@ export default function SinistroPage() {
               </Card>
 
               <Card className="border-2 border-primary/30 bg-gradient-to-br from-primary/5 to-accent/5">
-                <CardContent className="p-6">
-                  <div className="flex items-start gap-4 mb-4">
-                    <FileText className="h-6 w-6 text-primary shrink-0" />
+                <CardContent className="p-4 sm:p-6">
+                  <div className="flex items-start gap-3 sm:gap-4 mb-4">
+                    <FileText className="h-5 w-5 sm:h-6 sm:w-6 text-primary shrink-0 mt-0.5" />
                     <div>
-                      <h3 className="font-semibold mb-2">Revisão final</h3>
-                      <p className="text-sm text-muted-foreground">
+                      <h3 className="font-semibold mb-2 text-base sm:text-lg">Revisão final</h3>
+                      <p className="text-sm text-muted-foreground leading-relaxed">
                         Antes de enviar, confirme que todos os campos obrigatórios (*) estão preenchidos e que você
                         anexou todas as evidências necessárias. Após o envio, você receberá um número de protocolo e
                         atualizações por e-mail.
                       </p>
                     </div>
                   </div>
-                  <Button type="submit" size="lg" className="w-full" disabled={!isFormValid || isSubmitting}>
+                  <Button
+                    type="submit"
+                    size="lg"
+                    className="w-full h-12 sm:h-auto text-base"
+                    disabled={!isFormValid || isSubmitting}
+                  >
                     {isSubmitting ? "Enviando..." : "Enviar sinistro"}
                   </Button>
                   {!isFormValid && (
