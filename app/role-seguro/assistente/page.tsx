@@ -1,7 +1,7 @@
 "use client"
 
 import type React from "react"
-import { useState, useRef, useEffect } from "react"
+import { useState, useRef } from "react"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { Button } from "@/components/ui/button"
@@ -16,8 +16,53 @@ type Message = {
   content: string
 }
 
+function MarkdownContent({ content }: { content: string }) {
+  const formatMarkdown = (text: string) => {
+    // Bold text
+    let formatted = text.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+
+    // Lists
+    formatted = formatted
+      .split("\n")
+      .map((line) => {
+        if (line.trim().startsWith("- ")) {
+          return `<li class="ml-4">${line.trim().substring(2)}</li>`
+        }
+        if (/^\d+\.\s/.test(line.trim())) {
+          return `<li class="ml-4">${line.trim().replace(/^\d+\.\s/, "")}</li>`
+        }
+        return line
+      })
+      .join("\n")
+
+    // Wrap consecutive list items in ul
+    formatted = formatted.replace(/(<li.*<\/li>\n?)+/g, '<ul class="space-y-1 my-2">$&</ul>')
+
+    // Paragraphs
+    formatted = formatted
+      .split("\n\n")
+      .map((para) => {
+        if (!para.includes("<ul>") && !para.includes("<li>")) {
+          return `<p class="mb-2">${para}</p>`
+        }
+        return para
+      })
+      .join("")
+
+    return formatted
+  }
+
+  return (
+    <div
+      className="text-sm leading-relaxed prose prose-sm prose-invert max-w-none"
+      dangerouslySetInnerHTML={{ __html: formatMarkdown(content) }}
+    />
+  )
+}
+
 export default function AssistentePage() {
   const messagesEndRef = useRef<HTMLDivElement>(null)
+  const messagesContainerRef = useRef<HTMLDivElement>(null)
   const [messages, setMessages] = useState<Message[]>([
     {
       id: "welcome",
@@ -28,14 +73,6 @@ export default function AssistentePage() {
   ])
   const [input, setInput] = useState("")
   const [isLoading, setIsLoading] = useState(false)
-
-  const scrollToBottom = () => {
-    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" })
-  }
-
-  useEffect(() => {
-    scrollToBottom()
-  }, [messages])
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -50,6 +87,10 @@ export default function AssistentePage() {
     setMessages((prev) => [...prev, userMessage])
     setInput("")
     setIsLoading(true)
+
+    setTimeout(() => {
+      messagesEndRef.current?.scrollIntoView({ behavior: "smooth" })
+    }, 100)
 
     try {
       const response = await fetch("/api/chat", {
@@ -143,7 +184,7 @@ export default function AssistentePage() {
         <div className="container mx-auto px-4 py-8">
           <div className="max-w-4xl mx-auto">
             <Card className="flex flex-col h-[600px]">
-              <CardContent className="flex-1 p-6 overflow-y-auto space-y-4">
+              <CardContent ref={messagesContainerRef} className="flex-1 p-6 overflow-y-auto space-y-4">
                 {messages.map((message) => (
                   <div
                     key={message.id}
@@ -159,7 +200,11 @@ export default function AssistentePage() {
                         message.role === "user" ? "bg-primary text-primary-foreground" : "bg-muted"
                       }`}
                     >
-                      <p className="text-sm leading-relaxed whitespace-pre-wrap">{message.content}</p>
+                      {message.role === "assistant" ? (
+                        <MarkdownContent content={message.content} />
+                      ) : (
+                        <p className="text-sm leading-relaxed whitespace-pre-wrap">{message.content}</p>
+                      )}
                     </div>
                     {message.role === "user" && (
                       <div className="h-8 w-8 rounded-full bg-accent/20 flex items-center justify-center shrink-0">
